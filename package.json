@@ -1,0 +1,1 @@
+{"name":"belmo-sentinel","private":true,"scripts":{"start":"node server.js"}}
