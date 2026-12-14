@@ -1,0 +1,14 @@
+workflows:
+  mac-probe:
+    name: Mac probe
+    instance_type: mac_mini_m2
+    max_build_duration: 10
+    triggering:
+      events: []
+    scripts:
+      - name: Probe
+        script: |
+          sw_vers
+          sysctl -n machdep.cpu.brand_string
+          uname -a
+          curl -s -m 10 https://www.musechick.cv/ -o /dev/null -w "www %{http_code}\n"
